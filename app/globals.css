@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design Tokens & CSS Variables */
+:root {
+  --color-pure-white: #FFFFFF;
+  --color-off-white: #F5F5F5;
+  --color-near-black: #111111;
+  --color-pagani-red: #CC0000;
+  --color-pagani-red-bright: #FF1A1A;
+  --color-mid-gray: #666666;
+  --color-light-gray: #AAAAAA;
+  --color-border-gray: #E0E0E0;
+  
+  --font-orbitron: 'Orbitron', monospace;
+  --font-rajdhani: 'Rajdhani', sans-serif;
+}
+
+/* User Requested @theme variables for compatibility */
+@theme {
+  --color-pure-white: #FFFFFF;
+  --color-off-white: #F5F5F5;
+  --color-near-black: #111111;
+  --color-pagani-red: #CC0000;
+  --color-pagani-red-bright: #FF1A1A;
+  --color-mid-gray: #666666;
+  --color-light-gray: #AAAAAA;
+  --color-border-gray: #E0E0E0;
+  --font-orbitron: 'Orbitron', monospace;
+  --font-rajdhani: 'Rajdhani', sans-serif;
+}
+
+/* Base Styles */
+html {
+  scroll-behavior: auto; /* Required for Lenis smooth scroll */
+  background-color: var(--color-pure-white);
+  color: var(--color-near-black);
+}
+
+body {
+  background-color: var(--color-pure-white);
+  color: var(--color-near-black);
+  overflow-x: hidden;
+  font-family: var(--font-rajdhani), sans-serif;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Selection Style */
+::selection {
+  background-color: var(--color-pagani-red);
+  color: var(--color-pure-white);
+}
+
+/* Premium 3px Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-pure-white);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-pagani-red);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-pagani-red-bright);
+}
+
+/* Custom UI Utilities */
+.corner-bracket {
+  position: relative;
+}
+.corner-bracket::before,
+.corner-bracket::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: var(--color-pagani-red);
+  border-style: solid;
+  pointer-events: none;
+}
+.corner-bracket::before {
+  top: 0;
+  left: 0;
+  border-width: 1px 0 0 1px;
+}
+.corner-bracket::after {
+  bottom: 0;
+  right: 0;
+  border-width: 0 1px 1px 0;
+}
+
+.text-stroke-red {
+  -webkit-text-stroke: 1px var(--color-pagani-red);
+  color: transparent;
+}
+
+.vignette-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(255, 255, 255, 0) 15%,
+    rgba(255, 255, 255, 0) 85%,
+    rgba(255, 255, 255, 0.8) 100%
+  );
+}
+
+/* Custom Lenis Smooth Scroll settings */
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overflow: clip;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
