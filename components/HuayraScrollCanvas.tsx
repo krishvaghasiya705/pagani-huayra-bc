@@ -7,12 +7,14 @@ interface HuayraScrollCanvasProps {
   scrollYProgress: MotionValue<number>;
   totalFrames: number;
   imageFolderPath: string;
+  imageExtension?: string;
 }
 
 export default function HuayraScrollCanvas({
   scrollYProgress,
   totalFrames,
   imageFolderPath,
+  imageExtension = "png",
 }: HuayraScrollCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [loading, setLoading] = useState(true);
@@ -101,8 +103,8 @@ export default function HuayraScrollCanvas({
       const loadImagePromise = (i: number) => {
         return new Promise<void>((resolve) => {
           const img = new Image();
-          // We are loading the high-quality .png files from public/images/huayra-sequence/
-          img.src = `${imageFolderPath}/${i}.png`;
+          // Support loading both webp and png files based on configuration
+          img.src = `${imageFolderPath}/${i}.${imageExtension}`;
           img.onload = () => {
             count++;
             setLoadingProgress(Math.round((count / totalFrames) * 100));
@@ -135,7 +137,7 @@ export default function HuayraScrollCanvas({
     };
 
     preloadImages();
-  }, [totalFrames, imageFolderPath]);
+  }, [totalFrames, imageFolderPath, imageExtension]);
 
   // Listen to frame index changes
   useEffect(() => {

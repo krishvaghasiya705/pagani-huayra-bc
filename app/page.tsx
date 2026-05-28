@@ -14,6 +14,10 @@ import Footer from "@/components/Footer";
 export default function Home() {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
+  // Load CDN URL and file format settings with local PNG fallback
+  const imageFolderPath = process.env.NEXT_PUBLIC_IMAGE_SEQUENCE_URL || "/images/huayra-sequence";
+  const imageExtension = process.env.NEXT_PUBLIC_IMAGE_SEQUENCE_EXT || "png";
+
   // Initialize Framer Motion scroll tracker locked to our 600vh container
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -62,7 +66,8 @@ export default function Home() {
           <HuayraScrollCanvas
             scrollYProgress={scrollYProgress}
             totalFrames={120}
-            imageFolderPath="/images/huayra-sequence"
+            imageFolderPath={imageFolderPath}
+            imageExtension={imageExtension}
           />
 
           {/* Layer 1: Contrast-enhancing studio vignette */}

@@ -34,3 +34,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# heavy image sequence assets (now hosted on Supabase CDN)
+/public/images/huayra-sequence
+/public/images/huayra-sequence-webp
