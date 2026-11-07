@@ -67,7 +67,7 @@ export default function HuayraScrollCanvas({
     // Scale drawings so that canvas dimensions match bounding CSS layout
     ctx.scale(dpr, dpr);
 
-    // Object-fit contain logic to center the car image
+    // Object-fit cover logic: fill the full canvas, cropping overflow
     const imgWidth = img.naturalWidth;
     const imgHeight = img.naturalHeight;
     const imgRatio = imgWidth / imgHeight;
@@ -79,15 +79,15 @@ export default function HuayraScrollCanvas({
     let offsetY = 0;
 
     if (imgRatio > canvasRatio) {
-      // Width is the limiting factor
-      drawWidth = width;
-      drawHeight = width / imgRatio;
-      offsetY = (height - drawHeight) / 2;
-    } else {
-      // Height is the limiting factor
+      // Height is the limiting factor — scale to fill height, crop sides
       drawHeight = height;
       drawWidth = height * imgRatio;
       offsetX = (width - drawWidth) / 2;
+    } else {
+      // Width is the limiting factor — scale to fill width, crop top/bottom
+      drawWidth = width;
+      drawHeight = width / imgRatio;
+      offsetY = (height - drawHeight) / 2;
     }
 
     ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
